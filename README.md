@@ -164,3 +164,120 @@ le terraform-cli-admin
     "VpcId": "vpc-0c690e8d1febad712"
 }
 ```
+
+# Verfiy SSM Login to Instances
+
+**Login to Instance 1 Located in Spoke-01**
+
+```
+min-myat-ko@ubuntu$aws ssm start-session --target i-0ed7c83384ee5a3fc
+
+Starting session with SessionId: aws-cli-ae6t4oeq926rlq293bxu7l4rdu
+$ bash
+ssm-user@ip-10-1-1-201:/usr/bin$ 
+```
+
+**Login to Instance 2 Located in Spoke-02**
+
+```
+min-myat-ko@ubuntu$aws ssm start-session --target i-013839a2e98b545f5
+
+Starting session with SessionId: aws-cli-hv9ntet8zz2ppahj2k58zntc5q
+$ bash
+ssm-user@ip-10-2-1-201:/usr/bin$ 
+```
+
+**S3 Connectivity Verification from Ec2**
+
+Use the below comand
+```
+curl -v https://s3.ap-southeast-1.amazonaws.com/
+nslookup s3.ap-southeast-1.amazonaws.com
+
+```
+```
+ssm-user@ip-10-1-1-201:/usr/bin$ curl -v https://s3.ap-southeast-1.amazonaws.com/
+* Host s3.ap-southeast-1.amazonaws.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 10.0.1.91
+*   Trying 10.0.1.91:443...
+* Connected to s3.ap-southeast-1.amazonaws.com (10.0.1.91) port 443
+* ALPN: curl offers h2,http/1.1
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+*  CAfile: /etc/ssl/certs/ca-certificates.crt
+*  CApath: /etc/ssl/certs
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+* SSL connection using TLSv1.3 / TLS_CHACHA20_POLY1305_SHA256 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: CN=s3.ap-southeast-1.amazonaws.com
+*  start date: Dec 14 02:58:58 2026 GMT
+*  expire date: Jun 30 03:58:58 2027 GMT
+*  subjectAltName: host "s3.ap-southeast-1.amazonaws.com" matched cert's "s3.ap-southeast-1.amazonaws.com"
+*  issuer: C=US; O=Amazon; CN=Amazon RSA 2048 S25
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+> GET / HTTP/1.1
+> Host: s3.ap-southeast-1.amazonaws.com
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+< HTTP/1.1 307 Temporary Redirect
+< x-amz-id-2: oRvUYGhVbqIcPgzZXPJn48AG9PP4cePWTwQjBUKhL6zArr9LgHGoNJIkUUtLuN6vxI9rP+rUvkvQKTHE1wfQ4hcGvuk80+8M
+< x-amz-request-id: S5V43PZFRGZGSGDA
+< Server: AmazonS3
+< Date: Tue, 15 Dec 2026 09:38:47 GMT
+< Location: https://aws.amazon.com/s3/
+< Content-Length: 0
+< 
+* Connection #0 to host s3.ap-southeast-1.amazonaws.com left intact
+```
+
+## DNS Resolve Verfification
+
+```
+sm-user@ip-10-1-1-201:/usr/bin$ nslookup ssm.ap-southeast-1.amazonaws.com
+Server:         127.0.0.53
+Address:        127.0.0.53#53
+
+Non-authoritative answer:
+Name:   ssm.ap-southeast-1.amazonaws.com
+Address: 10.0.1.42
+
+ssm-user@ip-10-1-1-201:/usr/bin$ nslookup ssmmessages.ap-southeast-1.amazonaws.com
+Server:         127.0.0.53
+Address:        127.0.0.53#53
+
+Non-authoritative answer:
+Name:   ssmmessages.ap-southeast-1.amazonaws.com
+Address: 10.0.1.84
+
+ssm-user@ip-10-1-1-201:/usr/bin$ nslookup s3.ap-southeast-1.amazonaws.com
+Server:         127.0.0.53
+Address:        127.0.0.53#53
+
+Non-authoritative answer:
+Name:   s3.ap-southeast-1.amazonaws.com
+Address: 10.0.1.91
+```
+
+## Troubleshooting "aws ssm start session"
+
+*Use Below Command*
+
+```
+aws ssm start-session \
+  --target i-013839a2e98b545f5 \
+  --profile terraform-cli-admin \
+  --region ap-southeast-1 \
+  --debug
+```
