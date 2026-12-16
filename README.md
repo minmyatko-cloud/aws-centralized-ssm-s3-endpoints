@@ -1,4 +1,4 @@
-# Centralized Hub-and-Spoke VPC architecture using Terraform, Packer, AWS PrivateLink, SSM and S3
+# Centralized Hub-and-Spoke VPC architecture using Terraform, Packer, AWS PrivateLink, SSM and S3 (Lab 01)
 
 The objective is to deploy private EC2 instances that can install SSM Agent, connect through Session Manager, and upload/download S3 objects without requiring:
 - NAT Gateway
@@ -7,7 +7,16 @@ The objective is to deploy private EC2 instances that can install SSM Agent, con
 - S3 Gateway Endpoint
 - SSH access for EC2 management after deployment
 
+*Find in the Branch: Multion Region SSM and Centralized S3* in the branch. 
+
 # Target architecture
+
+**Overview Architecture**
+![architecture](/architecture-drawing/over-architecture.png)
+
+**Simple Hub-Spoke-Diagram Lab 01
+
+![Overview](/architecture-drawing/Simple-Hub-Spoke-Diagram.png)
 
 # Network Design (Singapore)
 
@@ -280,4 +289,27 @@ aws ssm start-session \
   --profile terraform-cli-admin \
   --region ap-southeast-1 \
   --debug
+```
+
+# Cleanup the Resources
+
+Navigate to each Folder:
+e.g
+
+
+
+Sequence to clean up the resources
+
+1. 09_Compute
+2. 08_Private_Hoste_Zone
+3. 07_Storage_S3
+4. 06_Session_manager
+5. 05_End_points
+6. 04_Security_Group
+7. 03_VPC_Peering
+8. 02_VPC
+
+```
+cd 09_Compute
+terraform destory -auto-approve
 ```
