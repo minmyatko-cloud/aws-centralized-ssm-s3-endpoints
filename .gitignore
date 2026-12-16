@@ -5,6 +5,10 @@
 *.tfstate
 *.tfstate.*
 
+# Terraform variable files
+*.tfvars
+*.tfvars.json
+
 # Terraform plan files
 *.tfplan
 tfplan
@@ -12,13 +16,6 @@ tfplan
 # Terraform crash logs
 crash.log
 crash.*.log
-
-# Sensitive variables
-*.tfvars
-*.tfvars.json
-
-# Allow example variable files
-!*.tfvars.example
 
 # Terraform override files
 override.tf
@@ -30,15 +27,28 @@ override.tf.json
 .terraformrc
 terraform.rc
 
-# Packer sensitive variables
-*.auto.pkrvars.hcl
+# Packer
+packer_cache/
+*.pkrvars.hcl
+*.pkrvars.json
 
-# AWS credentials
-.aws/
+# Credentials and private keys
 .env
 .env.*
 *.pem
 *.key
+.aws/
 
-# Debug logs
+# VS Code
+.vscode/
+
+# Log files
 *.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db

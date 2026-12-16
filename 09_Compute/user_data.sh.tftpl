@@ -1,0 +1,49 @@
+#!/bin/bash
+
+set -euxo pipefail
+
+# Bootstrap logging
+
+exec > >(tee -a /var/log/ssm-bootstrap.log) 2>&1
+
+echo "Starting EC2 initialization"
+
+echo "Instance Name: ${instance_name}"
+echo "Instance Region: ${aws_region}"
+echo "Centralized S3 Region: ${s3_region}"
+
+# Download official SSM Agent from Singapore S3
+
+curl --fail \
+     --location \
+     --retry 10 \
+     --retry-all-errors \
+     --retry-delay 10 \
+     --connect-timeout 10 \
+     --max-time 120 \
+     "https://s3.${s3_region}.amazonaws.com/amazon-ssm-${s3_region}/latest/debian_amd64/amazon-ssm-agent.deb" \
+     -o /tmp/amazon-ssm-agent.deb
+
+# Install SSM Agent
+
+dpkg -i /tmp/amazon-ssm-agent.deb
+
+# Enable and start SSM Agent
+
+systemctl daemon-reload
+systemctl enable amazon-ssm-agent
+systemctl restart amazon-ssm-agent
+
+# Verify SSM Agent
+
+systemctl is-active amazon-ssm-agent
+
+# Verify AWS CLI availability
+
+if command -v aws >/dev/null 2>&1; then
+    aws --version
+else
+    echo "AWS CLI is not installed."
+fi
+
+echo "EC2 initialization completed successfully."

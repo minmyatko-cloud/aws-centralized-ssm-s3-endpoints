@@ -1,6 +1,7 @@
 source "amazon-ebs" "ubuntu-image" {
   ami_name = "${var.owner}-ubuntu-no-ssm-agent-{{timestamp}}"
   region = "${var.aws_region}"
+  ami_regions = var.ami_regions
   instance_type = var.aws_instance_type
 #   ami_groups = ["all"] # makes AMI public
   tags = {

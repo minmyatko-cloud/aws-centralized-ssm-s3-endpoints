@@ -14,3 +14,7 @@ variable "aws_instance_type" {
   description = "Instance Type for Image"
   default     = "t3.micro"
 }
+
+variable "ami_regions" {
+  type = list(string)
+}

@@ -1,4 +1,4 @@
-# Retrieve the VPC information from the remote state of the VPC module
+# VPC remote state
 
 data "terraform_remote_state" "vpc_sg" {
   backend = "local"
@@ -8,7 +8,23 @@ data "terraform_remote_state" "vpc_sg" {
   }
 }
 
-# Retrieve the security group informaiton from the remote state of the Security Group module
+data "terraform_remote_state" "vpc_jp" {
+  backend = "local"
+
+  config = {
+    path = "${path.module}/../02_VPC/terraform.tfstate"
+  }
+}
+
+data "terraform_remote_state" "vpc_kor" {
+  backend = "local"
+
+  config = {
+    path = "${path.module}/../02_VPC/terraform.tfstate"
+  }
+}
+
+# Security Group remote state
 
 data "terraform_remote_state" "security_group" {
   backend = "local"

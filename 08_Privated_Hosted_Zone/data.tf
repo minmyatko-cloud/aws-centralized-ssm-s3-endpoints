@@ -1,6 +1,6 @@
 # Retrieve VPC information
 
-data "terraform_remote_state" "vpc_sg" {
+data "terraform_remote_state" "vpcs" {
   backend = "local"
 
   config = {
@@ -8,10 +8,9 @@ data "terraform_remote_state" "vpc_sg" {
   }
 }
 
+# Retrieve VPC Endpoint information
 
-# Retrieve Interface Endpoint information
-
-data "terraform_remote_state" "endpoints_sg" {
+data "terraform_remote_state" "endpoints" {
   backend = "local"
 
   config = {

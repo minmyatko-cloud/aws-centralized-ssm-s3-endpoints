@@ -1,21 +1,50 @@
-variable "aws_region" {
-  description = "AWS deployment region"
-  type        = string
+variable "owner" {
+  type = string
 }
 
-variable "owner" {
-  description = "Resource owner"
-  type        = string
+# AWS Regions
+
+variable "aws_region_sg" {
+  type = string
 }
+
+variable "aws_region_jp" {
+  type = string
+}
+
+variable "aws_region_kor" {
+  type = string
+}
+
+# Hub VPCs
 
 variable "hub_vpc_sg" {
-  description = "Hub VPC key"
-  type        = string
+  type = string
 }
 
-variable "spoke_vpcs_sg" {
-  description = "Spoke VPC configurations"
+variable "hub_vpc_jp" {
+  type = string
+}
 
+variable "hub_vpc_kor" {
+  type = string
+}
+
+# Spoke VPCs
+
+variable "spoke_vpcs_sg" {
+  type = map(object({
+    vpc_name = string
+  }))
+}
+
+variable "spoke_vpcs_jp" {
+  type = map(object({
+    vpc_name = string
+  }))
+}
+
+variable "spoke_vpcs_kor" {
   type = map(object({
     vpc_name = string
   }))

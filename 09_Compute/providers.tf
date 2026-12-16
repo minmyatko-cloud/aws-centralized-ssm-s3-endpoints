@@ -8,5 +8,16 @@ terraform {
 }
 
 provider "aws" {
-  region = var.aws_region
+  alias  = "sg"
+  region = var.aws_region_sg
+}
+
+provider "aws" {
+  alias  = "jp"
+  region = var.aws_region_jp
+}
+
+provider "aws" {
+  alias  = "kor"
+  region = var.aws_region_kor
 }
